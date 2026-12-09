@@ -1,0 +1,43 @@
+name: "FacturNorm EN 16931 E-Invoice Validator"
+author: "Elio Vermeer"
+description: "Validate XRechnung 3.0, ZUGFeRD 2.5, Factur-X 1.09, and Peppol BIS 3.0 XML/PDF e-invoices against EN 16931 & Schematron rules in CI."
+branding:
+  icon: "check-circle"
+  color: "blue"
+inputs:
+  files:
+    description: "Comma-separated file paths or glob patterns (e.g. 'fixtures/*.xml,dist/**/*.xml')"
+    required: false
+    default: "sample-invoices/*.xml"
+  mode:
+    description: "Validation profile mode: auto, xrechnung, zugferd, or facturx"
+    required: false
+    default: "auto"
+  locale:
+    description: "Error report language: en, de, or fr"
+    required: false
+    default: "en"
+  fail-on-error:
+    description: "Fail the workflow step when any file reports fatal EN 16931 / Schematron errors"
+    required: false
+    default: "true"
+  max-files:
+    description: "Maximum number of files validated per run (respects public 20/day/IP free quota)"
+    required: false
+    default: "10"
+  api-url:
+    description: "FacturNorm validation endpoint URL"
+    required: false
+    default: "https://facturnorm.com/api/validate"
+outputs:
+  total:
+    description: "Total invoice files checked"
+  passed:
+    description: "Number of valid files (errorCount == 0)"
+  failed:
+    description: "Number of invalid or errored files"
+  status:
+    description: "Overall status: pass or fail"
+runs:
+  using: "node20"
+  main: "index.mjs"
