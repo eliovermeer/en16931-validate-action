@@ -1,0 +1,22 @@
+name: Self-test EN 16931 Action
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate-sample:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run FacturNorm EN 16931 Validator Action
+        uses: ./
+        with:
+          files: "sample-invoices/valid-xrechnung.xml"
+          mode: "auto"
+          locale: "en"
+          fail-on-error: "true"
