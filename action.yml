@@ -1,6 +1,6 @@
 name: "FacturNorm EN 16931 E-Invoice Validator"
 author: "Elio Vermeer"
-description: "Validate XRechnung 3.0, ZUGFeRD 2.5, Factur-X 1.09, and Peppol BIS 3.0 XML/PDF e-invoices against EN 16931 & Schematron rules in CI."
+description: "Validate XRechnung, ZUGFeRD, Factur-X, and Peppol EN 16931 e-invoices in CI."
 branding:
   icon: "check-circle"
   color: "blue"
